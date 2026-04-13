@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #2a1b4d; color: white; padding: 40px; }
+        .lec-item { background: rgba(255,255,255,0.08); padding: 20px; border-radius: 15px; margin-bottom: 15px; }
+        .btn-reg { background: #7b2cbf; border: none; border-radius: 10px; color: white; padding: 10px 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/lecturers" class="text-white">← Назад</a>
+        <h2 class="mt-4 mb-4">Лекции: {{ speaker.name }}</h2>
+
+        {% for lec in speaker.lectures %}
+        <div class="lec-item d-flex justify-content-between align-items-center shadow-sm">
+            <div>
+                <h4>{{ lec.title }}</h4>
+                <p class="mb-1 opacity-75">{{ lec.desc }}</p>
+                <small class="text-warning">{{ lec.date }} | Аудитория: {{ lec.room }}</small>
+            </div>
+            <button class="btn-reg" onclick="showReg()">Зарегистрироваться</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div id="regModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; justify-content:center; align-items:center;">
+        <div style="background:#3c2a61; padding:30px; border-radius:20px; width:400px; border: 1px solid #9d4edd;">
+            <h4 class="mb-4">Регистрация</h4>
+            <input type="text" class="form-control mb-3" placeholder="ФИО">
+            <input type="email" id="userEmail" class="form-control mb-3" placeholder="Ваш Email">
+            <button class="btn btn-primary w-100 mb-2" onclick="finish()">Зарегистрироваться</button>
+            <button class="btn btn-outline-light w-100" onclick="document.getElementById('regModal').style.display='none'">Отмена</button>
+
+            <div id="qrZone" class="text-center mt-3" style="display:none;">
+                <p class="small">Ваш билет отправлен на почту!</p>
+                <img src="/get_qr" style="width: 150px; background: white; padding: 5px;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showReg() { document.getElementById('regModal').style.display = 'flex'; }
+        function finish() {
+            document.getElementById('qrZone').style.display = 'block';
+            alert('Регистрация успешна! QR-код сгенерирован.');
+        }
+    </script>
+</body>
+</html>

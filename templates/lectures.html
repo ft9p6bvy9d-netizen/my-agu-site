@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="container py-2">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <a href="/speakers" class="btn btn-outline-dark fw-bold rounded-pill px-4 shadow-sm">⬅ К СПИКЕРАМ</a>
+        <h1 class="fw-bold mb-0" style="color:var(--deep); text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">ПРОГРАММА: {{ speaker.full_name }}</h1>
+    </div>
+
+    <div class="row">
+        {% for l in speaker.lectures %}
+        <div class="col-md-12 mb-4">
+            <div class="card border-0 shadow-lg p-4" style="border-radius: 35px; background: rgba(255,255,255,0.75); backdrop-filter: blur(12px); border-left: 10px solid #6a1b9a !important;">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center border-end border-2">
+                        <div class="display-6 fw-bold text-primary mb-0">{{ l.time }}</div>
+                        <div class="fw-bold text-muted">{{ l.date }}</div>
+                        <div class="badge bg-warning text-dark mt-2 px-3 py-2 fw-bold">АУД. {{ l.room }}</div>
+                    </div>
+                    <div class="col-md-7 px-4">
+                        <h3 class="fw-bold mb-2" style="color:#2d114d">{{ l.title }}</h3>
+                        <p class="fs-5 text-muted mb-0">{{ l.info }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <button onclick="openReg('{{ l.title }}')" class="btn btn-lg w-100 fw-bold text-white shadow" style="background: linear-gradient(45deg, #3c1361, #6a1b9a); border-radius: 20px; padding: 18px;">ЗАПИСАТЬСЯ 🎫</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="regPopup" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px);">
+    <div style="background:white; margin:8% auto; padding:45px; border-radius:45px; width:480px; border:6px solid var(--accent); position:relative; box-shadow: 0 0 60px rgba(0,0,0,0.6);">
+        <h2 class="text-center fw-bold mb-4" style="color:var(--deep)">Регистрация</h2>
+        <p id="lecTitle" class="text-center fw-bold text-primary fs-5 mb-4"></p>
+
+        <div id="formBody">
+            <input type="text" id="uName" class="form-control mb-3 p-3" placeholder="Ваше Имя и Фамилия" style="border-radius:18px; border: 2px solid #ddd;">
+            <input type="email" id="uMail" class="form-control mb-4 p-3" placeholder="Ваш Email (Яндекс/Gmail)" style="border-radius:18px; border: 2px solid #ddd;">
+            <button onclick="sendReg()" id="btnGo" class="btn btn-dark w-100 py-3 fw-bold" style="border-radius:22px; font-size:1.3rem;">ПОЛУЧИТЬ БИЛЕТ 🚀</button>
+        </div>
+
+        <div id="okBody" style="display:none;" class="text-center">
+            <div class="alert alert-success fw-bold p-3" style="border-radius:15px;">Успешно! Билет уже летит к вам на почту!</div>
+            <img id="resQr" src="" class="img-fluid my-3 shadow-sm" style="width:230px; border-radius:15px; border: 8px solid #f8f9fa;">
+            <br>
+            <button onclick="location.reload()" class="btn btn-outline-dark mt-3 rounded-pill px-5 fw-bold">Готово</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let curLec = "";
+function openReg(t) { curLec = t; document.getElementById('lecTitle').innerText = t; document.getElementById('regPopup').style.display = 'block'; }
+function sendReg() {
+    const f = document.getElementById('uName').value;
+    const e = document.getElementById('uMail').value;
+    if(!f || !e) return alert("Пожалуйста, введите данные!");
+
+    document.getElementById('btnGo').disabled = true;
+    document.getElementById('btnGo').innerText = "⏳ Отправка...";
+
+    fetch('/register_action', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({fio: f, email: e, lecture: curLec})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if(data.status === "success") {
+            document.getElementById('formBody').style.display = 'none';
+            document.getElementById('okBody').style.display = 'block';
+            document.getElementById('resQr').src = data.qr_link;
+        } else {
+            alert("Что-то пошло не так. Попробуйте еще раз!");
+            document.getElementById('btnGo').disabled = false;
+            document.getElementById('btnGo').innerText = "ПОЛУЧИТЬ БИЛЕТ 🚀";
+        }
+    });
+}
+</script>
+{% endblock %}

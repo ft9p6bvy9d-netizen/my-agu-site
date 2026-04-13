@@ -1,0 +1,25 @@
+<style>
+    .speaker-card { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    .speaker-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #7b2cbf; }
+</style>
+<div class="container py-5">
+    <h2 class="mb-5">Наши преподаватели и лекции</h2>
+    <div class="row">
+        {% for id, lec in lectures.items() %}
+        <div class="col-md-4">
+            <div class="speaker-card">
+                <div class="d-flex align-items-center mb-3">
+                    <img src="/static/{{ lec.photo }}" class="speaker-img me-3">
+                    <div>
+                        <h6 class="mb-0">{{ lec.speaker }}</h6>
+                        <small class="text-muted">Лектор</small>
+                    </div>
+                </div>
+                <h5>{{ lec.title }}</h5>
+                <p class="small">Дата: {{ lec.date }}<br>Аудитория: {{ lec.room }}</p>
+                <a href="/lecture/{{ id }}" class="btn btn-sm btn-outline-light w-100">Узнать подробнее</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

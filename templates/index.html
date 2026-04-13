@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="container h-100 d-flex align-items-center">
+    <div class="row w-100 align-items-center">
+        <div class="col-md-7">
+            <h1 class="display-2 fw-bold" style="color: var(--deep); line-height: 1.1;">Молодые ученые <br><span style="color: #6a1b9a;">2026</span></h1>
+            <p class="fs-4 my-4 text-muted">Погрузитесь в интеллектуальную атмосферу крупнейшей конференции юга России в Адыгейском государственном университете.</p>
+            <a href="/speakers" class="btn btn-lg text-white px-5 py-3 shadow-lg" style="background:#6a1b9a; border-radius:50px; font-weight:bold;">ПОДРОБНЕЕ ➜</a>
+        </div>
+        <div class="col-md-5 text-center">
+            <img src="/static/brain_logo.png" class="img-fluid floating-img" style="max-height: 450px;">
+        </div>
+    </div>
+</div>
+
+<style>
+    .floating-img { animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+</style>
+{% endblock %}

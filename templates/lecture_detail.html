@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ lec.title }} — Подробности</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2e1a47 100%);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .detail-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .accent-color { color: #9d4edd; }
+        .btn-reg {
+            background: #7b2cbf;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-reg:hover { background: #9d4edd; transform: scale(1.05); }
+        .back-link { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="/lecturers" class="back-link mb-3 d-inline-block">← Вернуться к списку</a>
+
+            <div class="detail-card">
+                <h6 class="text-uppercase accent-color fw-bold mb-3">Информация о лекции</h6>
+                <h1 class="display-5 fw-bold mb-4">{{ lec.title }}</h1>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-1">Дата и время</p>
+                        <h5>{{ lec.date }}</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted mb-1">Аудитория</p>
+                        <h5>{{ lec.room }}</h5>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="text-muted mb-1">О чем лекция</p>
+                    <p class="lead">На этой встрече мы обсудим ключевые аспекты темы. Лекция рассчитана как на студентов, так и на практикующих специалистов в области ПМ и ИТ.</p>
+                </div>
+
+                <hr class="my-4" style="opacity: 0.1;">
+
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="text-muted mb-0">Лектор:</p>
+                        <h5 class="accent-color">{{ lec.speaker }}</h5>
+                    </div>
+                    <!-- Здесь открывается та же форма регистрации, что и была -->
+                    <button class="btn-reg" onclick="alert('Переход к форме регистрации...')">Зарегистрироваться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
